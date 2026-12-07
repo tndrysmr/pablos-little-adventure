@@ -70,16 +70,20 @@ Isi `whatsappNumber` dengan format internasional tanpa `+`, contoh `628123456789
 Isi `externalFormUrl`. Website menampilkan tombol "Open the form" + "Copy my answers".
 Untuk menampilkan form langsung di halaman, isi juga `embedUrl` (link embed Tally, atau link Google Form ditambah `?embedded=true`).
 
-## 5. Deploy ke Vercel
+## 5. Deploy (GitHub Pages)
 
-1. Upload project ke GitHub (repo **private** disarankan). Folder `node_modules` dan `dist` sudah di-ignore.
-2. Buka [vercel.com](https://vercel.com) → **Add New → Project** → pilih repo.
-3. Vercel mendeteksi Vite otomatis: Build command `npm run build`, Output directory `dist`. Klik **Deploy**.
-4. Setiap kali `config.ts` atau `itinerary.ts` diubah dan di-push, Vercel deploy ulang otomatis.
+Website ini terbit otomatis lewat GitHub Pages setiap ada push ke branch `main`
+(lihat `.github/workflows/deploy.yml`).
 
-Tanpa GitHub: `npm i -g vercel`, lalu jalankan `vercel` di folder project.
+Setup sekali saja:
+1. Repo GitHub → **Settings → Pages** → *Build and deployment* → Source: **GitHub Actions**.
+2. Push ke `main`. Progres build bisa dilihat di tab **Actions**.
+3. Link website: `https://<username>.github.io/<nama-repo>/`
 
-GitHub Pages juga bisa: `vite.config.ts` sudah memakai `base: './'`, jadi cukup upload isi folder `dist/`.
+Catatan: di akun GitHub gratis, Pages hanya untuk repo **public**, jadi seluruh isi
+project (termasuk teks surat di `config.ts`) bisa dibaca orang yang membuka repo.
+
+Alternatif: Vercel (Add New → Project → import repo → Deploy). Setting Vite terdeteksi otomatis.
 
 ## 6. Catatan teknis
 
